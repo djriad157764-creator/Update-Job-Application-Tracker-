@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Application Tracker</title>
+
+    <!-- google font  -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- tailwind css CDN -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- font awesome CDN -->
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="stylesheet" href="Tailwind.init.css" />
+
+    <!-- add internal style for btn and section  -->
+
+    <style>
+      .card:hover {
+        transform: translateY(-5px) scale(1.01);
+      }
+
+      * {
+        font-family: "Geist", sans-serif;
+      }
+      .active-btn {
+        padding: 12px 32px;
+        border-radius: 16px;
+        backdrop-filter: blur(16px);
+        background-color: rgba(37, 99, 235, 0.4);
+        color: #ffffff;
+        border: 1px solid rgba(96, 165, 250, 0.5);
+        box-shadow:
+          0 10px 15px -3px rgba(0, 0, 0, 0.1),
+          0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        border: 1px solid rgba(96, 165, 250, 0.5);
+        cursor: pointer;
+        outline: none;
+      }
+
+      .active-btn:hover {
+        background-color: rgba(37, 99, 235, 0.6);
+      }
+      .inactive-btn {
+        padding: 8px 16px;
+        border-radius: 16px;
+        font-weight: 700;
+        background-color: rgba(255, 255, 255, 0.05);
+        color: rgba(255, 255, 255, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(16px);
+        transition: all 0.2s ease-in-out;
+        cursor: pointer;
+      }
+
+      .inactive-btn:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+
+  <body class="md:w-[1110px] bg-blue-700 mx-auto p-5 overflow-x-hidden">
+    <!-- counter section  -->
+
+    <header class="my-[60px]">
+      <div class="">
+        <h1 class="md:text-[32px] text-[24px] text-[#22c55e] font-bold mb-5">
+          Job Application Tracker
+        </h1>
+        <div class="grid grid-cols-3 gap-4">
+          <div
+            class="p-5 border-blue-600 border-2 bg-[#070f2528] rounded-3xl md:text-start text-center"
+          >
+            <p class="font-medium mb-2 text-[#f97316]">📊 Total</p>
+            <p class="font-bold text-[24px] text-[#fbbf24]">
+              <span id="total-count">0</span>
+            </p>
+          </div>
+          <div
+            class="p-5 border-blue-600 border-2 bg-[#070f2528] rounded-3xl md:text-start text-center"
+          >
+            <p class="font-medium mb-2 text-[#4ade80]">✅ Interview</p>
+            <p class="font-bold text-[24px] text-[#86efac]">
+              <span id="interview-count">0</span>
+            </p>
+          </div>
+          <div
+            class="p-5 border-blue-600 border-2 bg-[#070f2528] rounded-3xl md:text-start text-center"
+          >
+            <p class="font-medium mb-2 text-[#f87171]">
+              <span class="text-red-500 font-extrabold">X </span> Rejected
+            </p>
+            <p class="text-[#fca5a5] font-bold text-[24px]">
+              <span id="rejected-count">0</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <!-- btn div  -->
+
+      <div class="md:flex md:justify-between items-center">
+        <div class="flex mb-10 gap-2 md:gap-4 md:w-full px-3">
+          <button
+            onclick="toggleStyle('all-filter-btn')"
+            id="all-filter-btn"
+            class="px-8 hover:scale-102 scale-96 duration-300 cursor-pointer py-3 rounded-2xl backdrop-blur-lg bg-blue-600/40 text-white border border-blue-400/50 shadow-lg transition-all font-bold"
+          >
+            📋 All
+          </button>
+          <button
+            onclick="toggleStyle('interview-filter-btn')"
+            id="interview-filter-btn"
+            class="px-4 hover:scale-102 scale-96 duration-300 cursor-pointer md:px-8 py-3 rounded-2xl backdrop-blur-lg bg-white/5 text-white/40 border border-white/10 hover:bg-white/10 font-bold"
+          >
+            ✅ Interview
+          </button>
+          <button
+            onclick="toggleStyle('rejected-filter-btn')"
+            id="rejected-filter-btn"
+            class="px-4 hover:scale-102 scale-96 duration-300 cursor-pointer md:px-8 py-3 rounded-2xl backdrop-blur-lg bg-white/5 text-white/40 border border-white/10 hover:bg-white/10 transition-all font-bold"
+          >
+            <span class="text-red-500 font-extrabold">X </span> Rejected
+          </button>
+        </div>
+        <div
+          class="text-center justify-center items-center flex border-blue-600 border-2 bg-[#070f2528] text-[#c4b5fd] p-4 rounded-2xl mb-5"
+        >
+          <div class="">
+            <div id="interview-show" class="mr-1 hidden">
+              <p class="flex gap-1">
+                <span id="interview-count-of">0</span> of
+              </p>
+            </div>
+            <div id="rejected-show" class="mr-1 hidden">
+              <p class="flex gap-1"><span id="rejected-count-of">0</span> of</p>
+            </div>
+          </div>
+          <p class="flex gap-1"><span id="total-job-count">0</span> Jobs</p>
+        </div>
+      </div>
+
+      <!-- show card  -->
+
+      <div id="show-card" class="hidden"></div>
+
+      <!-- empty div show job interview or rejected in this div  -->
+
+      <div
+        id="empty"
+        class="hidden text-center bg-white/2 hover:bg-white/1 p-6 rounded-2xl hover:scale-101 mb-5"
+      >
+        <img class="mx-auto mb-5" src="./jobs.png" alt="" />
+        <h2 class="mb-1 text-[#cbd5e1] text-[24px] font-semibold">
+          📭 No jobs available
+        </h2>
+        <p class="text-[#cbd5e1] text-base">
+          📪 Check back soon for new job opportunities
+        </p>
+      </div>
+
+      <!-- all-card section  -->
+
+      <section id="all-card" class="space-y-5">
+        <!-- card 1 TechCorp Solutions -->
+
+        <div
+          class="card bg-white/6 hover:bg-white/10 transition-all duration-400 border-l-2 border-white/5 hover:border-amber-300 hover:border-l-2 p-6 rounded-2xl"
+        >
+          <div class="flex justify-between items-center">
+            <div class="">
+              <h2
+                class="company-name text-[20px] font-semibold text-[#38bdf8] mb-2"
+              >
+                TechCorp Solutions
+              </h2>
+              <p class="Position text-base text-[#94a3b8] mb-5 italic">
+                👨‍💻 Frontend Develope
+              </p>
+            </div>
+            <div class="">
+              <button
+                class="card-delete-btn cursor-pointer text-5xl hover:scale-120 duration-400 transition-all text-red-600"
+              >
+                x
+              </button>
+            </div>
+          </div>
+          <div class="text-[#cbd5e1] mb-5">
+            <span class="Location">📍 Remote</span>
+            <span class="Type">⏰ Full-time</span>
+            <span class="Salary">💰 $80k - $100k</span>
+          </div>
+          <div class="mb-5">
+            <span
+              class="status px-3 py-1 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-[2px] text-white/40"
+              >📌 Not Applied</span
+            >
+            <p
+              class="description border-l-2 mt-5 border-white/10 pl-4 italic text-white/50"
+            >
+              "Build responsive web applications using React and modern CSS
+              frameworks."
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button
+              class="interview-btn hover:scale-102 scale-96 duration-300 cursor-pointer px-8 py-3 rounded-2xl backdrop-blur-lg bg-green-500/30 text-green-400 border-green-500/50 hover:bg-green-300/30 transition-all font-bold"
+            >
+              ✅ Interview
+            </button>
+            <button
+              class="rejected-btn hover:scale-102 scale-96 duration-300 cursor-pointer px-8 py-3 rounded-2xl backdrop-blur-lg bg-red-500/30 text-red-300 border-red-500/50 hover:bg-red-600/30 transition-all font-bold"
+            >
+              <span class="text-red-500 font-extrabold">X </span> Rejected
+            </button>
+          </div>
+        </div>
+
+        <!-- card 2 Innovatech  -->
+
+        <div
+          class="card bg-white/6 hover:bg-white/10 transition-all duration-400 border-l-2 border-white/5 hover:border-amber-300 hover:border-l-2 p-6 rounded-2xl"
+        >
+          <div class="flex justify-between items-center">
+            <div class="">
+              <h2
+                class="company-name text-[20px] font-semibold text-[#38bdf8] mb-2"
+              >
+                InnoVatech
+              </h2>
+              <p class="Position text-base text-[#94a3b8] mb-5 italic">
+                🎨 UX/UI Designer
+              </p>
+            </div>
+            <div class="">
+              <button
+                class="card-delete-btn cursor-pointer text-5xl hover:scale-120 duration-400 transition-all text-red-600"
+              >
+                x
+              </button>
+            </div>
+          </div>
+          <div class="text-[#cbd5e1] mb-5">
+            <span class="Location">🗽 New York, NY</span>
+            <span class="Type">🔄 Hybrid</span>
+            <span class="Salary">💰 $70k - $90k</span>
+          </div>
+          <div class="mb-5">
+            <span
+              class="status px-3 py-2 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-[2px] text-white/40"
+              >📌 Not Applied</span
+            >
+
+            <p
+              class="description border-l-2 mt-5 border-white/10 pl-4 italic text-white/50"
+            >
+              "Design user-centered interfaces for mobile and web platforms."
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button
+              class="interview-btn hover:scale-102 scale-96 duration-300 cursor-pointer px-8 py-3 rounded-2xl backdrop-blur-lg bg-green-500/30 text-green-400 border-green-500/50 hover:bg-green-300/30 transition-all font-bold"
+            >
+              ✅ Interview
+            </button>
+            <button
+              class="rejected-btn hover:scale-102 scale-96 duration-300 cursor-pointer px-8 py-3 rounded-2xl backdrop-blur-lg bg-red-500/30 text-red-300 border-red-500/50 hover:bg-red-600/30 transition-all font-bold"
+            >
+              <span class="text-red-500 font-extrabold">X </span> Rejected
+            </button>
+          </div>
+        </div>
+
+        <!-- card 3  CloudShift Inc. -->
+
+        <div
+          class="card bg-white/6 hover:bg-white/10 transition-all duration-400 border-l-2 border-white/5 hover:border-amber-300 hover:border-l-2 p-6 rounded-2xl"
+        >
+          <div class="flex justify-between items-center">
+            <div class="">
+              <h2
+                class="company-name text-[20px] font-semibold text-[#38bdf8] mb-2"
+              >
+                CloudShift Inc.
+              </h2>
+              <p class="Position text-base text-[#94a3b8] mb-5 italic">
+                ⚙️ DevOps Engineer
+              </p>
+            </div>
+            <div class="">
+              <button
+                class="card-delete-btn cursor-pointer text-5xl hover:scale-120 duration-400 transition-all text-red-600"
+              >
+                x
+              </button>
+            </div>
+          </div>
+          <div class="text-[#cbd5e1] mb-5">
+            <span class="Location">🌵 Austin, TX</span>
+            <span class="Type">⏰ Full-time</span>
+            <span class="Salary">💰 $95k - $120k</span>
+          </div>
+          <div class="mb-5">
+            <span
+              class="status px-3 py-2 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-[2px] text-white/40"
+              >📌 Not Applied</span
+            >
+
+            <p
+              class="description border-l-2 mt-5 border-white/10 pl-4 italic text-white/50"
+            >
+              "Manage CI/CD pipelines, cloud infrastructure, and automation."
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button
+              class="interview-btn hover:scale-102 scale-96 duration-300 cursor-pointer px-8 py-3 rounded-2xl backdrop-blur-lg bg-green-500/30 text-green-400 border-green-500/50 hover:bg-green-300/30 transition-all font-bold"
+            >
+              ✅ Interview
+            </button>
+            <button
+              class="rejected-btn hover:scale-102 scale-96 duration-300 cursor-pointer px-8 py-3 rounded-2xl backdrop-blur-lg bg-red-500/30 text-red-300 border-red-500/50 hover:bg-red-600/30 transition-all font-bold"
+            >
+              <span class="text-red-500 font-extrabold">X </span> Rejected
+            </button>
+          </div>
+        </div>
+
+        <!-- card 4 FinEdge -->
+
+        <div
+          class="card bg-white/6 hover:bg-white/10 transition-all duration-400 border-l-2 border-white/5 hover:border-amber-300 hover:border-l-2 p-6 rounded-2xl"
+        >
+          <div class="flex justify-between items-center">
+            <div class="">
+              <h2
+                class="company-name text-[20px] font-semibold text-[#38bdf8] mb-2"
+              >
+                FinEdge
+              </h2>
+              <p class="Position text-base text-[#94a3b8] mb-5 italic">
+                ⚡ Backend Developer
+              </p>
+            </div>
+            <div class="">
+              <button
+                class="card-delete-btn cursor-pointer text-5xl hover:scale-120 duration-400 transition-all text-red-600"
+              >
+                x
+              </button>
+            </div>
+          </div>
+          <div class="text-[#cbd5e1] mb-5">
+            <span class="Location">📍 Remote</span>
+            <span class="Type">⏰ Full-time</span>
+            <span class="Salary">💰 $85k - $110k</span>
+          </div>
+          <div class="mb-5">
+            <span
+              class="status px-3 py-2 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-[2px] text-white/40"
+              >📌 Not Applied</span
+            >
+            <p
+              class="description border-l-2 mt-5 border-white/10 pl-4 italic text-white/50"
+            >
+              "Develop scalable APIs and microservices with Node.js and Python."
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button
+              class="interview-btn hover:scale-102 scale-96 duration-300 cursor-pointer px-8 py-3 rounded-2xl backdrop-blur-lg bg-green-500/30 text-green-400 border-green-500/50 hover:bg-green-300/30 transition-all font-bold"
+            >
+              ✅ Interview
+            </button>
+            <button
+              class="rejected-btn hover:scale-102 scale-96 duration-300 cursor-pointer px-8 py-3 rounded-2xl backdrop-blur-lg bg-red-500/30 text-red-300 border-red-500/50 hover:bg-red-600/30 transition-all font-bold"
+            >
+              <span class="text-red-500 font-extrabold">X </span> Rejected
+            </button>
+          </div>
+        </div>
+
+        <!-- card 5 GreenLeaf Energy -->
+
+        <div
+          class="card bg-white/6 hover:bg-white/10 transition-all duration-400 border-l-2 border-white/5 hover:border-amber-300 hover:border-l-2 p-6 rounded-2xl"
+        >
+          <div class="flex justify-between items-center">
+            <div class="">
+              <h2
+                class="company-name text-[20px] font-semibold text-[#38bdf8] mb-2"
+              >
+                GreenLeaf Energy
+              </h2>
+              <p class="Position text-base text-[#94a3b8] mb-5 italic">
+                📊 Data Analyst
+              </p>
+            </div>
+            <div class="">
+              <button
+                class="card-delete-btn cursor-pointer text-5xl hover:scale-120 duration-400 transition-all text-red-600"
+              >
+                x
+              </button>
+            </div>
+          </div>
+          <div class="text-[#cbd5e1] mb-5">
+            <span class="Location">🏔️ Denver, CO</span>
+            <span class="Type">🏢 On-site</span>
+            <span class="Salary">💰 $65k - $80k</span>
+          </div>
+          <div class="mb-5">
+            <span
+              class="status px-3 py-2 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-[2px] text-white/40"
+              >📌 Not Applied</span
+            >
+            <p
+              class="description border-l-2 mt-5 border-white/10 pl-4 italic text-white/50"
+            >
+              "Analyze energy consumption data and create visual reports."
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button
+              class="interview-btn hover:scale-102 scale-96 duration-300 cursor-pointer px-8 py-3 rounded-2xl backdrop-blur-lg bg-green-500/30 text-green-400 border-green-500/50 hover:bg-green-300/30 transition-all font-bold"
+            >
+              ✅ Interview
+            </button>
+            <button
+              class="rejected-btn hover:scale-102 scale-96 duration-300 cursor-pointer px-8 py-3 rounded-2xl backdrop-blur-lg bg-red-500/30 text-red-300 border-red-500/50 hover:bg-red-600/30 transition-all font-bold"
+            >
+              <span class="text-red-500 font-extrabold">X </span> Rejected
+            </button>
+          </div>
+        </div>
+
+        <!-- card 6 MediCore Health -->
+
+        <div
+          class="card bg-white/6 hover:bg-white/10 transition-all duration-400 border-l-2 border-white/5 hover:border-amber-300 hover:border-l-2 p-6 rounded-2xl"
+        >
+          <div class="flex justify-between items-center">
+            <div class="">
+              <h2
+                class="company-name text-[20px] font-semibold text-[#38bdf8] mb-2"
+              >
+                MediCore Health
+              </h2>
+              <p class="Position text-base text-[#94a3b8] mb-5 italic">
+                📋 Product Manager
+              </p>
+            </div>
+            <div class="">
+              <button
+                class="card-delete-btn cursor-pointer text-5xl hover:scale-120 duration-400 transition-all text-red-600"
+              >
+                x
+              </button>
+            </div>
+          </div>
+          <div class="text-[#cbd5e1] mb-5">
+            <span class="Location">⚓ Boston, MA</span>
+            <span class="Type">🔄 Hybrid</span>
+            <span class="Salary">💰 $100k - $130k</span>
+          </div>
+          <div class="mb-5">
+            <span
+              class="status px-3 py-2 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-[2px] text-white/40"
+              >📌 Not Applied</span
+            >
+            <p
+              class="description border-l-2 mt-5 border-white/10 pl-4 italic text-white/50"
+            >
+              "Lead product development for healthcare software solutions."
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button
+              class="interview-btn hover:scale-102 scale-96 duration-300 cursor-pointer px-8 py-3 rounded-2xl backdrop-blur-lg bg-green-500/30 text-green-400 border-green-500/50 hover:bg-green-300/30 transition-all font-bold"
+            >
+              ✅ Interview
+            </button>
+            <button
+              class="rejected-btn hover:scale-102 scale-96 duration-300 cursor-pointer px-8 py-3 rounded-2xl backdrop-blur-lg bg-red-500/30 text-red-300 border-red-500/50 hover:bg-red-600/30 transition-all font-bold"
+            >
+              <span class="text-red-500 font-extrabold">X </span> Rejected
+            </button>
+          </div>
+        </div>
+
+        <!-- card 7 SkillBridge Academy -->
+
+        <div
+          class="card bg-white/6 hover:bg-white/10 transition-all duration-400 border-l-2 border-white/5 hover:border-amber-300 hover:border-l-2 p-6 rounded-2xl"
+        >
+          <div class="flex justify-between items-center">
+            <div class="">
+              <h2
+                class="company-name text-[20px] font-semibold text-[#38bdf8] mb-2"
+              >
+                SkillBridge Academy
+              </h2>
+              <p class="Position text-base text-[#94a3b8] mb-5 italic">
+                ✍️ Content Writer
+              </p>
+            </div>
+            <div class="">
+              <button
+                class="card-delete-btn cursor-pointer text-5xl hover:scale-120 duration-400 transition-all text-red-600"
+              >
+                x
+              </button>
+            </div>
+          </div>
+          <div class="text-[#cbd5e1] mb-5">
+            <span class="Location">🌍 Remote</span>
+            <span class="Type">⏳ Part-time</span>
+            <span class="Salary">💰 $40k - $50k</span>
+          </div>
+          <div class="mb-5">
+            <span
+              class="status px-3 py-2 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-[2px] text-white/40"
+              >📌 Not Applied</span
+            >
+            <p
+              class="description border-l-2 mt-5 border-white/10 pl-4 italic text-white/50"
+            >
+              "Create educational content and blog posts for online learners."
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button
+              class="interview-btn hover:scale-102 scale-96 duration-300 cursor-pointer px-8 py-3 rounded-2xl backdrop-blur-lg bg-green-500/30 text-green-400 border-green-500/50 hover:bg-green-300/30 transition-all font-bold"
+            >
+              ✅ Interview
+            </button>
+            <button
+              class="rejected-btn hover:scale-102 scale-96 duration-300 cursor-pointer px-8 py-3 rounded-2xl backdrop-blur-lg bg-red-500/30 text-red-300 border-red-500/50 hover:bg-red-600/30 transition-all font-bold"
+            >
+              <span class="text-red-500 font-extrabold">X </span> Rejected
+            </button>
+          </div>
+        </div>
+
+        <!-- card 8 Starlight Games -->
+
+        <div
+          class="card bg-white/6 hover:bg-white/10 transition-all duration-400 border-l-2 border-white/5 hover:border-amber-300 hover:border-l-2 p-6 rounded-2xl"
+        >
+          <div class="flex justify-between items-center">
+            <div class="">
+              <h2
+                class="company-name text-[20px] font-semibold text-[#38bdf8] mb-2"
+              >
+                Starlight Games
+              </h2>
+              <p class="Position text-base text-[#94a3b8] mb-5 italic">
+                🎮 Game Tester
+              </p>
+            </div>
+            <div class="">
+              <button
+                class="card-delete-btn cursor-pointer text-5xl hover:scale-120 duration-400 transition-all text-red-600"
+              >
+                x
+              </button>
+            </div>
+          </div>
+          <div class="text-[#cbd5e1] mb-5">
+            <span class="Location">🎬 Los Angeles, CA</span>
+            <span class="Type">📝Contract</span>
+            <span class="Salary">💰 $45k - $55k</span>
+          </div>
+          <div class="mb-5">
+            <span
+              class="status px-3 py-2 rounded-full bg-white/5 border border-white/10 text-[10px] font-bold uppercase tracking-[2px] text-white/40"
+              >📌 Not Applied</span
+            >
+            <p
+              class="description border-l-2 mt-5 border-white/10 pl-4 italic text-white/50"
+            >
+              "Test gameplay mechanics, report bugs, and ensure quality."
+            </p>
+          </div>
+          <div class="flex gap-2">
+            <button
+              class="interview-btn hover:scale-102 scale-96 duration-300 cursor-pointer px-8 py-3 rounded-2xl backdrop-blur-lg bg-green-500/30 text-green-400 border-green-500/50 hover:bg-green-300/30 transition-all font-bold"
+            >
+              ✅ Interview
+            </button>
+            <button
+              class="rejected-btn hover:scale-102 scale-96 duration-300 cursor-pointer px-8 py-3 rounded-2xl backdrop-blur-lg bg-red-500/30 text-red-300 border-red-500/50 hover:bg-red-600/30 transition-all font-bold"
+            >
+              <span class="text-red-500 font-extrabold">X </span> Rejected
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- link javaScript file  -->
+
+    <script src="./scripts.js"></script>
+  </body>
+</html>
