@@ -253,10 +253,9 @@ function renderCards(list) {
             </div>
             <div class="">
               <button
-                
-                class="card-delete-btn cursor-pointer text-[32px] hover:scale-120 duration-400 transition-all text-red-600"
+                class="card-delete-btn cursor-pointer text-base bg-white/5 py-1 border-2 border-red-900/20 px-3 rounded-full hover:scale-110 font-extrabold duration-400 transition-all text-red-400"
               >
-                x
+                delete
               </button>
             </div>
           </div>
